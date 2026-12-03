@@ -10,6 +10,7 @@ Comparative benchmarks of major object mapping libraries for .NET, executed with
 | **Manual (LINQ)**                                      | .NET 10 | Variant using LINQ projection                   |
 | [AutoMapper](https://automapper.org/)                  | 16.1.1  | Convention + runtime reflection                 |
 | [Mapperly](https://mapperly.riok.app/)                 | 5.0.0   | Source generator — compile-time code generation |
+| [FusionMapper](https://github.com/gandjustas/FusionMapper) | 1.1.0   | Source generator + interceptors — compile-time code generation |
 | [Mapster](https://github.com/MapsterMapper/Mapster)    | 10.0.7  | IL emission at runtime                          |
 | [TinyMapper](https://github.com/TinyMapper/TinyMapper) | 3.0.3   | IL emission with explicit binding               |
 | [AgileMapper](https://agileobjects.co.uk/agile-mapper) | 1.8.1   | Convention + runtime reflection                 |
@@ -272,6 +273,30 @@ public partial class MapperlyMapper
     [MapProperty(nameof(NameDiffSource.FirstName),  nameof(NameDiffDestination.Name))]
     // ...
     public partial NameDiffDestination MapNameDiff(NameDiffSource source);
+}
+```
+
+---
+
+## FusionMapper
+
+FusionMapper is also a **source generator**, but it needs no dedicated mapper class: on .NET 9+ a C# **interceptor** rewrites the call site itself at compile time, so the benchmarked call is the library's idiomatic zero-configuration API:
+
+```csharp
+[Benchmark]
+public SimpleDestination FusionMapper() => _source.Map().To<SimpleDestination>();
+```
+
+- **No initialization cost**: no reflection, no IL emission, no runtime configuration on the interceptor path
+- **Generated code is equivalent to manual code**: the call is replaced with a static, aggressively inlined mapper
+- **Name differences** are declared with `[FusionMapperProperty]` attributes on the destination properties — compile-time configuration that the other libraries ignore:
+
+```csharp
+public class NameDiffDestination
+{
+    [FusionMapperProperty(nameof(NameDiffSource.Identifier))]
+    public int Id { get; set; }
+    // ...
 }
 ```
 

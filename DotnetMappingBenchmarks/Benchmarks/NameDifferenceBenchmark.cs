@@ -1,6 +1,7 @@
 using AutoMapper;
 using BenchmarkDotNet.Attributes;
 using DotnetMappingBenchmarks.Models;
+using FusionMapper;
 using Mapster;
 using Microsoft.Extensions.Logging.Abstractions;
 
@@ -101,4 +102,7 @@ public class NameDifferenceBenchmark
 
     [Benchmark]
     public NameDiffDestination Mapperly() => _mapperlyMapper.MapNameDiff(_source);
+
+    [Benchmark]
+    public NameDiffDestination FusionMapper() => _source.Map().To<NameDiffDestination>();
 }

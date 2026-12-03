@@ -34,6 +34,7 @@ PACKAGES=(
     "AutoMapper"
     "AgileObjects.AgileMapper"
     "BenchmarkDotNet"
+    "FusionMapper"
     "Mapster"
     "Riok.Mapperly"
     "TinyMapper"
