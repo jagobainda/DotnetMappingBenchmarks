@@ -10,7 +10,7 @@ Comparative benchmarks of major object mapping libraries for .NET, executed with
 | **Manual (LINQ)**                                      | .NET 10 | Variant using LINQ projection                   |
 | [AutoMapper](https://automapper.org/)                  | 16.1.1  | Convention + runtime reflection                 |
 | [Mapperly](https://mapperly.riok.app/)                 | 5.0.0   | Source generator — compile-time code generation |
-| [FusionMapper](https://github.com/gandjustas/FusionMapper) | 1.1.0   | Source generator + interceptors — compile-time code generation |
+| [FusionMapper](https://github.com/gandjustas/FusionMapper) | 1.1.3   | Source generator + interceptors — compile-time code generation |
 | [Mapster](https://github.com/MapsterMapper/Mapster)    | 10.0.7  | IL emission at runtime                          |
 | [TinyMapper](https://github.com/TinyMapper/TinyMapper) | 3.0.3   | IL emission with explicit binding               |
 | [AgileMapper](https://agileobjects.co.uk/agile-mapper) | 1.8.1   | Convention + runtime reflection                 |
