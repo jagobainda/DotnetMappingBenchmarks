@@ -79,6 +79,7 @@ public static class BenchmarkResultTransformer
         "TinyMapper" => GetAssemblyVersion(typeof(Nelibur.ObjectMapper.TinyMapper)),
         "AgileMapper" => GetAssemblyVersion(typeof(AgileObjects.AgileMapper.Mapper)),
         "Mapperly" => GetAssemblyVersion(typeof(Riok.Mapperly.Abstractions.MapperAttribute)),
+        "FusionMapper" => GetAssemblyVersion(typeof(FusionMapper.FusionMapper)),
         _ => $".NET {Environment.Version}"
     };
 

@@ -1,6 +1,7 @@
 using AutoMapper;
 using BenchmarkDotNet.Attributes;
 using DotnetMappingBenchmarks.Models;
+using FusionMapper;
 using Mapster;
 using Microsoft.Extensions.Logging.Abstractions;
 
@@ -89,4 +90,7 @@ public class CollectionBenchmark
 
     [Benchmark]
     public List<SimpleDestination> Mapperly() => _mapperlyMapper.MapCollection(_source);
+
+    [Benchmark]
+    public List<SimpleDestination> FusionMapper() => _source.Map().To<List<SimpleDestination>>();
 }

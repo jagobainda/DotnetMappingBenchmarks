@@ -1,6 +1,7 @@
 using AutoMapper;
 using BenchmarkDotNet.Attributes;
 using DotnetMappingBenchmarks.Models;
+using FusionMapper;
 using Mapster;
 using Microsoft.Extensions.Logging.Abstractions;
 
@@ -74,4 +75,7 @@ public class SimpleFlatBenchmark
 
     [Benchmark]
     public SimpleDestination Mapperly() => _mapperlyMapper.MapSimple(_source);
+
+    [Benchmark]
+    public SimpleDestination FusionMapper() => _source.Map().To<SimpleDestination>();
 }

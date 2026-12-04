@@ -1,3 +1,5 @@
+using FusionMapper;
+
 namespace DotnetMappingBenchmarks.Models;
 
 public class SimpleDestination
@@ -36,9 +38,14 @@ public class NestedDeepDestination
 
 public class NameDiffDestination
 {
+    [FusionMapperProperty(nameof(NameDiffSource.Identifier))]
     public int Id { get; set; }
+    [FusionMapperProperty(nameof(NameDiffSource.FirstName))]
     public string Name { get; set; } = string.Empty;
+    [FusionMapperProperty(nameof(NameDiffSource.LastName))]
     public string Surname { get; set; } = string.Empty;
+    [FusionMapperProperty(nameof(NameDiffSource.EmailAddress))]
     public string Email { get; set; } = string.Empty;
+    [FusionMapperProperty(nameof(NameDiffSource.PhoneNumber))]
     public string Phone { get; set; } = string.Empty;
 }

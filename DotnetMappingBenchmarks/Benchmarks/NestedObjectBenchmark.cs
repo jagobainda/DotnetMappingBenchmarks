@@ -1,6 +1,7 @@
 using AutoMapper;
 using BenchmarkDotNet.Attributes;
 using DotnetMappingBenchmarks.Models;
+using FusionMapper;
 using Mapster;
 using Microsoft.Extensions.Logging.Abstractions;
 
@@ -83,4 +84,7 @@ public class NestedObjectBenchmark
 
     [Benchmark]
     public NestedDestination Mapperly() => _mapperlyMapper.MapNested(_source);
+
+    [Benchmark]
+    public NestedDestination FusionMapper() => _source.Map().To<NestedDestination>();
 }
